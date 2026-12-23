@@ -1,67 +1,52 @@
 {
-  "version": "2.69.0",
+  "version": "2.73.0",
   "changes": {
     "en-US": [
-      "Add sidebar customization on Web and Desktop to reorder or toggle navigation entries and quick tools, with one-click reset to defaults. Thanks to @bhwa233 (#1171).",
-      "Extend structured table quick search (Ctrl/Cmd + F) in the current view with continuous pinyin matching, hidden-column and attachment-name search, and match highlighting. Thanks to @bhwa233 (#1131).",
-      "Add in-editor audio recording on Android to record and upload voice attachments directly inside notes.",
-      "Remember and prefill the last logged-in instance URL on the Android login screen after sign-out or session expiry.",
-      "Fix Android WeChat article clipping getting stuck on Creating with an unresponsive back button when rehosting multiple images.",
-      "Fix iOS Dark Mode contrast for the Done button, vector toolbar icon rendering, and the image source picker sheet layout.",
-      "Replace the built-in Workbench sidebar entry with a new workspace panel presentation in the plugin API for custom dashboards and full-width workspace views, resolving the unresponsive Workbench entry.",
-      "Allow themes to customize the color of the New Memo button via the theme API.",
-      "Skip files with invalid frontmatter during Markdown/Obsidian import and report them in the summary instead of aborting the entire import.",
-      "Fix HTTP 500 errors when creating or importing a notebook named inbox due to a reserved slug collision.",
-      "Expose open_table_row_memo and return rowMemoId from get_table_records in MCP and the built-in AI assistant for direct table row note access.",
-      "Improve note attachment reading guidance for the built-in AI assistant and ACP agents, and honor forwarded HTTPS protocols when generating resource transfer URLs behind reverse proxies.",
-      "Fix HTTP 500 errors during resumable multipart uploads on the S3 storage backend under self-hosted Bun runtimes.",
-      "Allow template creation requests from sync clients to pass a null description instead of failing with HTTP 400. Thanks to @he-can (#1183)."
+      "Add Yuque .lakebook knowledge base import on Web and Desktop, preserving notebook hierarchy, embedded tables, internal links, and bundled attachments, with opt-in value import for standalone sheets as structured tables. Thanks to @sivdead (#1209).",
+      "Add a Save Bookmark mode to the Web Clipper toolbar to save the active tab's title and URL with web-clip and bookmark tags, with an option to set it as the default action. Thanks to @sivdead (#1208).",
+      "Add a manual Clip from Clipboard entry and opt-in foreground URL detection on Android, making it easy to clip links or text copied from apps that do not support the system share sheet.",
+      "Add progress reporting API, command loading states, structured plugin logs, and declarative setting groups with field icons to the plugin system; fix the sidebar selection token and add sidebar text and activity bar color tokens to the theme API.",
+      "Improve local ACP agent handshake resilience on Desktop and clarify the active plugin AI runtime mode in plugin settings.",
+      "Update EdgeEver AI Memory in the official plugin marketplace to v0.2.2.",
+      "Encrypt stored API and MCP token values at rest on the server (requires database migration 0125).",
+      "Add general server instance policy hooks supporting custom share origins, quota limits, read-only mode, and S3 storage keyPrefix.",
+      "Fix Desktop sidecar RPC calls failing after locally created notes or notebooks are remapped from temporary IDs to synced server IDs.",
+      "Fix non-demo instances automatically selecting the demo notebook on startup."
     ],
     "zh-CN": [
-      "Web 与桌面端支持自定义侧边栏导航入口和快捷工具栏的显示顺序与显隐，并支持随时恢复默认配置。感谢 @bhwa233（#1171）。",
-      "多维表格支持当前视图内快捷搜索（Ctrl/Cmd + F），支持连续拼音与首字母匹配、隐藏列与附件名检索及结果高亮。感谢 @bhwa233（#1131）。",
-      "Android 端笔记编辑器新增内置录音功能，支持直接录制音频并上传为笔记附件。",
-      "Android 端登录页自动记住并预填上次登录的实例地址，退出登录或会话失效后无需重复输入。",
-      "修复 Android 端剪藏含多张图片的微信公众号文章时持续停留在「正在创建」且返回键无响应的问题。",
-      "修复 iOS 端深色模式下的完成按钮对比度、顶部工具栏矢量图标渲染以及插入图片操作弹窗的显示问题。",
-      "移除内置「工作台」入口，改为在插件面板 API 中新增 workspace 工作区面板呈现模式，方便通过插件定制仪表盘与工作区页面，并同步解决原工作台入口点击无响应问题。",
-      "主题 API 支持自定义左上角「新建笔记」按钮的颜色，满足个性化主题配色需求。",
-      "Markdown / Obsidian 导入遇到 Frontmatter 无法解析的文件时改为跳过并汇总提示，不再中断整批导入。",
-      "修复创建或导入名为 inbox 的笔记本时因 slug 冲突返回 HTTP 500 的问题。",
-      "MCP 与内置 AI 助手新增 open_table_row_memo 工具，并在 get_table_records 结果中返回 rowMemoId，支持直接访问与编辑多维表格行笔记。",
-      "完善内置 AI 助手与 ACP Agent 读取笔记附件的指引与传输链接生成，并修复反向代理 HTTPS 环境下附件下载链接未沿用转发协议的问题。",
-      "修复自托管 Bun 环境下启用 S3 对象存储时，分片上传接口因传入 Web ReadableStream 返回 HTTP 500 的问题。",
-      "修复同步客户端创建未填写描述的笔记模板时，服务端因拒绝 null 描述字段返回 HTTP 400 的问题。感谢 @he-can（#1183）。"
+      "Web 与桌面端新增语雀 .lakebook 知识库导入，支持按目录结构导入文档、内嵌表格、同库链接与包内附件，并支持勾选独立工作表按值导入为多维表格。感谢 @sivdead（#1209）。",
+      "浏览器剪藏扩展工具栏新增「保存书签」模式，一键仅保存当前网页标题与链接（默认附带 web-clip 与 bookmark 标签），并可在设置中设为默认保存方式。感谢 @sivdead（#1208）。",
+      "Android 端新增「从剪贴板剪藏」手动入口及可选的前台链接检测提示，方便从不支持系统分享菜单的应用中识别链接或文本并剪藏为笔记。",
+      "插件系统新增进度条 API、命令执行加载态、结构化插件日志面板以及声明式设置分组与字段图标；主题 API 修复侧边栏选中态 token 并补充侧边栏文字与活动栏配色 token。",
+      "提升桌面端本地 ACP Agent 握手容错能力，并在插件设置中明确展示当前插件 AI 运行模式说明。",
+      "官方插件市场中的「EdgeEver AI 记忆」插件更新至 v0.2.2。",
+      "服务端现支持对已存储的 API / MCP 访问令牌进行静态加密保护（需先应用数据库迁移 0125）。",
+      "服务端新增通用实例策略钩子，支持配置分享站点 Origin、配额限制、只读模式与 S3 存储 keyPrefix。",
+      "修复桌面端离线创建的笔记或笔记本在同步映射为正式 ID 后，Sidecar RPC 仍使用旧临时 ID 导致操作失败的问题。",
+      "修复非 Demo 实例启动时自动选中示例笔记本的问题。"
     ],
     "ja": [
-      "Webおよびデスクトップ版で、サイドバーのナビゲーション項目とクイックツールの並び替え・表示切替およびデフォルト復元に対応しました。@bhwa233 さんありがとうございます（#1171）。",
-      "多次元テーブルの現在ビュー内クイック検索（Ctrl/Cmd + F）を拡張し、ピンイン連続一致、非表示列・添付ファイル名検索、および一致箇所のハイライトに対応しました。@bhwa233 さんありがとうございます（#1131）。",
-      "Android版のノートエディターに録音機能を追加し、音声を直接録音して添付ファイルとしてアップロードできるようになりました。",
-      "Android版のログイン画面で前回ログインしたインスタンスURLを記憶・自動入力し、サインアウトやセッション切れ後の再入力を省けるようにしました。",
-      "Android版で複数画像を含む記事をクリップした際、「作成中」のまま進まず戻るボタンが反応しなくなる不具合を修正しました。",
-      "iOS版のダークモードにおける「完了」ボタンのコントラスト、ツールバーのベクターアイコン表示、および画像選択シートのレイアウト不具合を修正しました。",
-      "組み込みのワークベンチ項目を廃止し、プラグインAPIにworkspaceパネル表示モードを追加してカスタムダッシュボードを構築できるようにしました。あわせて従来のワークベンチ項目が反応しない問題を解消しました。",
-      "テーマAPIで「新規ノート」ボタンの色をカスタマイズできるようになりました。",
-      "Markdown / Obsidianのインポート時にFrontmatterの解析に失敗したファイルをスキップして結果に一覧表示し、全体のインポートを中断しないようにしました。",
-      "inboxという名前のノートブックを作成またはインポートする際にスラッグ競合でHTTP 500エラーになる不具合を修正しました。",
-      "MCPおよび内蔵AIアシスタントにopen_table_row_memoを追加し、get_table_recordsでrowMemoIdを返すようにしてテーブル行ノートへ直接アクセスできるようにしました。",
-      "内蔵AIアシスタントおよびACPエージェントによるノート添付ファイル読み取りの案内を改善し、リバースプロキシ配下でHTTPS転送プロトコルが添付ダウンロードURLに正しく反映されるように修正しました。",
-      "セルフホストのBun環境でS3ストレージバックエンド使用時に、マルチパートアップロードがHTTP 500エラーになる不具合を修正しました。",
-      "同期クライアントから説明がnullのテンプレートを作成した際にHTTP 400エラーになる不具合を修正しました。@he-can さんありがとうございます（#1183）。"
+      "Web とデスクトップで Yuque（.lakebook）ナレッジベースのインポートに対応し、ディレクトリ構造、埋め込み表、内部リンク、添付ファイルを保持したまま取り込めるようにしました。独立したシートは値のみを選択して構造化テーブルとして取り込めます（@sivdead、#1209）。",
+      "Web Clipper のツールバーに「ブックマークを保存」モードを追加し、現在のページのタイトルと URL のみを web-clip・bookmark タグ付きで素早く保存できるようにしました。設定からデフォルト動作にも指定できます（@sivdead、#1208）。",
+      "Android 版に「クリップボードからクリップ」手動入口とオプトインのフォアグラウンド URL 検出を追加し、共有メニュー非対応アプリからコピーしたリンクやテキストも簡単にノート化できるようにしました。",
+      "プラグインシステムに進捗 API、コマンド読み込み状態、構造化ログ表示、宣言的な設定グループとフィールドアイコンを追加しました。テーマ API ではサイドバー選択トークンを修正し、サイドバーテキストとアクティビティバーのカラートークンを追加しました。",
+      "デスクトップ版のローカル ACP エージェントのハンドシェイク安定性を改善し、プラグイン設定で現在のプラグイン AI 実行モードを分かりやすく表示するようにしました。",
+      "公式プラグインマーケットプレイスの「EdgeEver AI Memory」を v0.2.2 に更新しました。",
+      "サーバー側に保存される API / MCP アクセストークンの保存時暗号化に対応しました（データベースマイグレーション 0125 の適用が必要です）。",
+      "サーバーに汎用インスタンスポリシーフックを追加し、共有オリジン、クォータ制限、読み取り専用モード、S3 keyPrefix の設定に対応しました。",
+      "デスクトップ版でオフライン作成したノートやノートブックが同期後に正式 ID へ再マップされた際、Sidecar RPC が古い一時 ID を参照して失敗する問題を修正しました。",
+      "非デモインスタンスの起動時にデモ用ノートブックが自動選択される問題を修正しました。"
     ]
   },
   "appStoreChanges": {
     "en-US": [
-      "Fix Dark Mode contrast for the Done button, vector toolbar icon rendering, and the image source picker sheet layout.",
-      "Improve sync and server compatibility, including template sync and attachment transfer reliability."
+      "Fix non-demo instances automatically selecting the demo notebook on startup, and sync updated localizations and server security improvements."
     ],
     "zh-CN": [
-      "修复深色模式下的完成按钮对比度、顶部工具栏矢量图标渲染以及插入图片操作弹窗的显示问题。",
-      "提升同步与服务端兼容性，修复模板同步与附件传输场景下的请求失败问题。"
+      "修复非演示实例启动时自动选中示例笔记本的问题，并同步最新多语言文案与服务端安全更新。"
     ],
     "ja": [
-      "ダークモードにおける「完了」ボタンのコントラスト、ツールバーのベクターアイコン表示、および画像選択シートのレイアウト不具合を修正しました。",
-      "同期およびサーバー互換性を改善し、テンプレート同期や添付ファイル転送時のエラーを修正しました。"
+      "非デモインスタンスの起動時にデモ用ノートブックが自動選択される問題を修正し、最新の多言語リソースとサーバーセキュリティ改善を同期しました。"
     ]
   }
 }

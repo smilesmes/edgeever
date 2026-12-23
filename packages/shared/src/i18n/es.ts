@@ -1537,7 +1537,12 @@ export const es = {
     restoreFailed: "No se pudieron restaurar algunos complementos o temas. Revisa los errores e inténtalo de nuevo.",
     "installing": "Instalando…",
     "empty": "Este espacio de trabajo aún no tiene plugins ni temas instalados.",
-    "syncDescription": "La lista de instalación sigue a este espacio de trabajo en la web y en escritorio. Los ajustes y secretos se mantienen en este dispositivo.",
+    "syncDescription": "La lista de plugins instalados se sincroniza entre dispositivos. La IA de los plugins sigue el modo de agente actual (agente integrado o local).",
+    "aiMode": {
+      "builtin": "La IA del plugin sigue el modo de agente actual: Agente integrado.",
+      "local": "La IA del plugin sigue el modo de agente actual: Agente local (ACP) · {{agent}}.",
+      "configure": "Cambiar",
+    },
     "permissions": {
       "publicNetwork": "Leer contenido de cualquier sitio web público"
     },
@@ -1578,6 +1583,40 @@ export const es = {
       "category": "Categoría",
       "networkHosts": "Sitios web declarados (metadatos heredados)"
     },
+    "progress": {
+      "regionLabel": "Progreso de tareas de plugins",
+      "running": "Ejecutando {{plugin}}…",
+      "succeeded": "Completado",
+      "failed": "Error en la ejecución",
+      "cancelling": "Cancelando…",
+      "cancelled": "Cancelado"
+    },
+    "logs": {
+      "title": "Registros",
+      "description": "Registra la activación del plugin, ejecución de comandos, pasos de progreso y detalles completos de errores (guardados localmente, hasta las últimas 300 entradas).",
+      "viewLogs": "Ver registros",
+      "filterLabel": "Filtrar registros por nivel",
+      "filterAll": "Todos",
+      "copyAll": "Copiar todo",
+      "copyEntry": "Copiar",
+      "copied": "Copiado",
+      "clear": "Limpiar",
+      "showDetails": "Mostrar detalles",
+      "hideDetails": "Ocultar detalles",
+      "detailData": "Datos adicionales",
+      "empty": "Todavía no hay registros. Aparecerán cuando el plugin ejecute comandos o escriba registros.",
+      "emptyFiltered": "No hay registros para el nivel seleccionado.",
+      "levels": {
+        "error": "Error",
+        "warn": "Aviso",
+        "info": "Info",
+        "debug": "Depuración"
+      },
+      "source": {
+        "host": "Anfitrión",
+        "plugin": "Plugin"
+      }
+    },
     "updates": {
       "check": "Buscar actualizaciones",
       "found": "Actualizaciones encontradas: {{count}}",
@@ -1596,6 +1635,9 @@ export const es = {
     "noticeTitle": "Plugin",
     "panel": "Panel del plugin",
     "panelDescription": "Esta interfaz la proporciona un plugin de confianza activado.",
+    "sidebarViewSwitcher": "Selector de vista lateral",
+    "sidebarViewReturnToNotes": "Volver a notas",
+    "sidebarViewMountFailed": "No se pudo cargar la barra lateral del plugin",
     "sources": {
       "official": "Oficial",
       "verified": "Verificado",
@@ -2188,6 +2230,8 @@ export const es = {
       "localLoginRequired": "Este agente local requiere iniciar sesión. Inicia sesión en Ajustes → Modelos y agentes, luego inténtalo de nuevo.",
       "workbuddyLoginRequired": "WorkBuddy ACP no pudo usar una sesión guardada. Elige un método de inicio de sesión ACP en Ajustes → Modelos y agentes, luego inténtalo de nuevo.",
       "agentRefused": "El agente local rechazó esta solicitud. Comprueba su estado de inicio de sesión o la configuración del modelo, luego inténtalo de nuevo.",
+      "localConnectionTimeout": "Se agotó el tiempo de espera al conectar con el agente local. Comprueba su estado, la red o el proxy, o cambia al asistente integrado e inténtalo de nuevo.",
+      "localConnectionFailed": "No se pudo conectar con el agente local. Comprueba su estado en Ajustes → Modelos y agentes, o cambia al asistente integrado e inténtalo de nuevo.",
       "unavailable": "Inicia sesión en una cuenta personal para enviar mensajes. El modo de demostración y las sesiones desconectadas no pueden usar el asistente integrado.",
       "proposalConfirm": "Aplicar a la nota",
       "proposalReject": "No aplicar",
@@ -2904,6 +2948,11 @@ export const es = {
     "importMarkdownSingleFile": "Arrastra un archivo Markdown a la vez.",
     "importMarkdownUnsupported": "Solo se admiten archivos .md y .markdown.",
     "importMarkdownReadFailed": "No se pudo leer el archivo o no se pudo crear la nota. Inténtalo de nuevo.",
+    "openMarkdownChangedTitle": "El archivo Markdown local ha cambiado",
+    "openMarkdownChangedDescription": "El archivo local \"{{fileName}}\" ha cambiado desde la última vez que se abrió. Elige cómo manejar la nota vinculada \"{{noteTitle}}\":",
+    "openMarkdownOpenExisting": "Abrir nota existente",
+    "openMarkdownUpdateExisting": "Actualizar nota existente",
+    "openMarkdownSaveAsNew": "Guardar como nota nueva",
     "importScreenshotFailedTitle": "No se pudo guardar la captura de pantalla en la nota",
     "importScreenshotEmpty": "La imagen de captura de pantalla estaba vacía. Intenta capturar de nuevo y permite la grabación de pantalla para EdgeEver en los Ajustes del Sistema si es la primera vez.",
     "importScreenshotFailed": "No se pudo guardar la captura de pantalla como nota. Comprueba la conexión e inténtalo de nuevo.",
